@@ -46,12 +46,11 @@ model, ELBO-optimal schedules, a trajectory-matching dynamic program (DP) and a 
 per-step precision give no gain that a fixed hand-designed schedule does not already provide. For the second
 question, we compare six text-to-image backbones at an equal modelled B200 cost. Spending the budget on more steps
 with 8-bit activations beats fewer FP16 steps in all 12 backbone–weight-width cases, decisively on both the kernel
-inception distance (KID) and PickScore, whereas 4-bit MXFP4 activations lose on both transformer-scale backbones.
+inception distance (KID) and PickScore, whereas 4-bit MXFP4 activations lose on both 1024-pixel backbones, PixArt-α and SDXL.
 The 8-bit advantage holds for three different 8-bit quantizers, at a smaller budget, under a second solver and under
 the Fréchet inception distance (FID) at 5,000 prompts. It narrows as the budget grows, so we state it for the
 few-step regime. Sampling-free predictors built from forward-error tables do not anticipate these outcomes, and
-measured kernels show that the modelled cost advantage is not yet realized in wall-clock time with stock PyTorch
-kernels.
+stock PyTorch kernels do not yet realize the modelled cost advantage in wall-clock time.
 
 ## How it works
 

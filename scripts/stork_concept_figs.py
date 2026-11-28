@@ -424,7 +424,30 @@ def fig6():
     save(fig, "fig6_samples")
 
 
+def fig7():
+    """Style strip for the KID confound (Section 7.3): one prompt, FP16 at 6 and 10 steps, W4 weights with FP16
+    activations, and W4A8, all at K=10 except the reference."""
+    seed = 1001
+    cols = [("fp", "FP16", r"$K=6$, 36 units", PX["fp"]),
+            (None, "FP16", r"$K=10$, 60 units", "pixart_alpha_w4_diag_fp_K10"),
+            (None, "W4A16", r"$K=10$", "pixart_alpha_w4_diag_a16_K10"),
+            ("8bit", "W4A8 (A8)", r"$K=10$, 40 units", PX["a8"])]
+    s, g = 0.95, 0.07
+    w = 4 * s + 3 * g
+    hgt = s + 0.46
+    fig, ax = canvas(w, hgt)
+    for j, (k, name, sub, arm) in enumerate(cols):
+        x = j * (s + g)
+        chip = S.PREC[k] if k else "white"
+        tc = "white" if k else S.INK
+        box(ax, x + 0.05, s + 0.07, s - 0.10, 0.16, chip, ec=chip if k else S.INK2, lw=0.6, r=0.04)
+        ax.text(x + s / 2, s + 0.15, name, ha="center", va="center", fontsize=7, color=tc, weight="bold")
+        ax.text(x + s / 2, s + 0.28, sub, ha="center", va="bottom", fontsize=6.5, color=S.INK2)
+        thumb(ax, img(arm, seed, 320), x, 0, s, ec=S.INK, lw=0.4)
+    save(fig, "fig7_style_strip")
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["1", "2", "3", "4", "5", "6"]
+    which = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7"]
     for k in which:
         globals()[f"fig{k}"]()
