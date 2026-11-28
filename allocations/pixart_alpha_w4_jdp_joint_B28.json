@@ -1,0 +1,33 @@
+{
+ "schedule_t": [
+  999.0,
+  866.8684698398863,
+  752.8096722129915,
+  619.2076951381713,
+  271.7020321345269,
+  -1.0
+ ],
+ "options_per_step": [
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "mxfp6"
+ ],
+ "options_per_bucket": [
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp"
+ ],
+ "solver": "ddim",
+ "budget": 28,
+ "cost": 28,
+ "method": "jdp_joint"
+}

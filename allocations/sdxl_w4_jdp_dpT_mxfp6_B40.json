@@ -1,0 +1,43 @@
+{
+ "schedule_t": [
+  999.0,
+  965.1530196502463,
+  929.5789575236379,
+  852.4410464323419,
+  765.7763842696772,
+  614.1105601915834,
+  498.4185519909191,
+  316.66756702231606,
+  122.9799425186831,
+  3.9210279234530288,
+  -1.0
+ ],
+ "options_per_step": [
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6"
+ ],
+ "options_per_bucket": [
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6"
+ ],
+ "solver": "ddim",
+ "budget": 40,
+ "cost": 40,
+ "method": "jdp_dpT_mxfp6"
+}

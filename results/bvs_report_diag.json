@@ -1,0 +1,125 @@
+{
+ "cases": [
+  {
+   "backbone": "pixart_alpha",
+   "wbits": 4,
+   "option": "diag_fp_K10",
+   "B": 40,
+   "hyp": "D",
+   "predict_o_wins": null,
+   "n": 500,
+   "arms": {
+    "o": "pixart_alpha_w4_diag_fp_K10",
+    "fp": "pixart_alpha_w4_jdp_lin_fp_B40"
+   },
+   "KID": {
+    "o": 12.22728056350153,
+    "fp": 15.202841704347492
+   },
+   "dKID": {
+    "v": -2.9755611408459615,
+    "lo": -3.9497599480929346,
+    "hi": -1.98283793450178
+   },
+   "decisive_winner": "o",
+   "consistent": null
+  },
+  {
+   "backbone": "pixart_alpha",
+   "wbits": 4,
+   "option": "diag_a16_K10",
+   "B": 40,
+   "hyp": "D",
+   "predict_o_wins": null,
+   "n": 500,
+   "arms": {
+    "o": "pixart_alpha_w4_diag_a16_K10",
+    "fp": "pixart_alpha_w4_jdp_lin_fp_B40"
+   },
+   "KID": {
+    "o": 10.474835192848975,
+    "fp": 15.202841704347492
+   },
+   "dKID": {
+    "v": -4.728006511498517,
+    "lo": -5.750484558530511,
+    "hi": -3.664382707000369
+   },
+   "decisive_winner": "o",
+   "consistent": null
+  },
+  {
+   "backbone": "pixart_alpha",
+   "wbits": 4,
+   "option": "chameleon_a8",
+   "B": 40,
+   "hyp": "D",
+   "predict_o_wins": null,
+   "n": 1220,
+   "arms": {
+    "o": "pixart_alpha_w4_bvs_chameleon_a8_B40",
+    "fp": "pixart_alpha_w4_jdp_lin_fp_B40"
+   },
+   "KID": {
+    "o": 9.88035506321383,
+    "fp": 15.54474006645723
+   },
+   "dKID": {
+    "v": -5.6643850032433996,
+    "lo": -6.307247407002292,
+    "hi": -5.013538576054211
+   },
+   "decisive_winner": "o",
+   "consistent": null
+  },
+  {
+   "backbone": "pixart_alpha",
+   "wbits": 4,
+   "option": "int8s",
+   "B": 40,
+   "hyp": "D",
+   "predict_o_wins": null,
+   "n": 500,
+   "arms": {
+    "o": "pixart_alpha_w4_bvs_int8s_B40",
+    "fp": "pixart_alpha_w4_jdp_lin_fp_B40"
+   },
+   "KID": {
+    "o": 8.025461795367228,
+    "fp": 15.202841704347492
+   },
+   "dKID": {
+    "v": -7.177379908980264,
+    "lo": -8.317011693896047,
+    "hi": -5.8427756908171595
+   },
+   "decisive_winner": "o",
+   "consistent": null
+  },
+  {
+   "backbone": "pixart_alpha",
+   "wbits": 4,
+   "option": "mxfp8",
+   "B": 40,
+   "hyp": "D",
+   "predict_o_wins": null,
+   "n": 500,
+   "arms": {
+    "o": "pixart_alpha_w4_bvs_mxfp8_B40",
+    "fp": "pixart_alpha_w4_jdp_lin_fp_B40"
+   },
+   "KID": {
+    "o": 9.779732498872207,
+    "fp": 15.202841704347492
+   },
+   "dKID": {
+    "v": -5.423109205475285,
+    "lo": -6.382121822410292,
+    "hi": -4.398993125952733
+   },
+   "decisive_winner": "o",
+   "consistent": null
+  }
+ ],
+ "summary": {}
+}

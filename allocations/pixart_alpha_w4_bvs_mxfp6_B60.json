@@ -1,0 +1,53 @@
+{
+ "schedule_t": [
+  999.0,
+  932.4,
+  865.8000000000001,
+  799.2,
+  732.6,
+  666.0000000000001,
+  599.4,
+  532.8,
+  466.2,
+  399.6,
+  333.00000000000006,
+  266.40000000000003,
+  199.79999999999995,
+  133.19999999999996,
+  66.59999999999998,
+  -1.0
+ ],
+ "options_per_step": [
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6"
+ ],
+ "options_per_bucket": [
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6",
+  "mxfp6"
+ ],
+ "solver": "ddim",
+ "budget": 60,
+ "cost": 60,
+ "method": "bvs_lin_mxfp6"
+}

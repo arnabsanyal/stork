@@ -1,0 +1,347 @@
+{
+ "gpu": "NVIDIA H100",
+ "torch": "2.11.0+cu130",
+ "runs": [
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 152.66915893554688,
+   "n_quantized_layers": 290,
+   "wall_s": 36.79194784164429
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 594.7720336914062,
+   "n_quantized_layers": 290,
+   "wall_s": 14.957921504974365
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 44.061729431152344,
+   "n_quantized_layers": 290,
+   "wall_s": 90.90256261825562
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 164.2911376953125,
+   "n_quantized_layers": 290,
+   "wall_s": 85.60630297660828
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 74.9169921875,
+   "n_quantized_layers": 290,
+   "wall_s": 2.1151952743530273
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 281.9245910644531,
+   "n_quantized_layers": 290,
+   "wall_s": 7.053569555282593
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 33.115745544433594,
+   "n_quantized_layers": 290,
+   "wall_s": 48.31683897972107
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 125.45337677001953,
+   "n_quantized_layers": 290,
+   "wall_s": 69.63660526275635
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 1,
+   "ms": 46.326751708984375,
+   "n_quantized_layers": 0,
+   "wall_s": 1.1606943607330322
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 4,
+   "ms": 154.1751708984375,
+   "n_quantized_layers": 0,
+   "wall_s": 3.8518264293670654
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 1,
+   "ms": 35.39769744873047,
+   "n_quantized_layers": 0,
+   "wall_s": 71.04376935958862
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 4,
+   "ms": 129.7213134765625,
+   "n_quantized_layers": 0,
+   "wall_s": 100.87370014190674
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 160.9633331298828,
+   "n_quantized_layers": 754,
+   "wall_s": 4.035696268081665
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 602.9035034179688,
+   "n_quantized_layers": 754,
+   "wall_s": 15.072473764419556
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 49.549598693847656,
+   "n_quantized_layers": 754,
+   "wall_s": 141.81816458702087
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 162.98809814453125,
+   "n_quantized_layers": 754,
+   "wall_s": 204.32727456092834
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 101.97334289550781,
+   "n_quantized_layers": 754,
+   "wall_s": 2.5387372970581055
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 280.7838134765625,
+   "n_quantized_layers": 754,
+   "wall_s": 7.018659830093384
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 40.30188751220703,
+   "n_quantized_layers": 754,
+   "wall_s": 144.1491255760193
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 160.8002166748047,
+   "n_quantized_layers": 754,
+   "wall_s": 200.63000082969666
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 1,
+   "ms": 17.692256927490234,
+   "n_quantized_layers": 0,
+   "wall_s": 0.4805123805999756
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 4,
+   "ms": 29.69647979736328,
+   "n_quantized_layers": 0,
+   "wall_s": 0.742769718170166
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 1,
+   "ms": 10.139039993286133,
+   "n_quantized_layers": 0,
+   "wall_s": 46.16758847236633
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 4,
+   "ms": 23.891647338867188,
+   "n_quantized_layers": 0,
+   "wall_s": 54.15016055107117
+  },
+  {
+   "backbone": "sd15",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 41.21564865112305,
+   "n_quantized_layers": 230,
+   "wall_s": 1.0703701972961426
+  },
+  {
+   "backbone": "sd15",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 88.93673706054688,
+   "n_quantized_layers": 230,
+   "wall_s": 2.2224066257476807
+  },
+  {
+   "backbone": "sd15",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 11.497440338134766,
+   "n_quantized_layers": 230,
+   "wall_s": 63.460360288619995
+  },
+  {
+   "backbone": "sd15",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 30.068511962890625,
+   "n_quantized_layers": 230,
+   "wall_s": 93.43768405914307
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 36.50579071044922,
+   "n_quantized_layers": 230,
+   "wall_s": 0.9384651184082031
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 50.60236740112305,
+   "n_quantized_layers": 230,
+   "wall_s": 1.2703030109405518
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 15.007552146911621,
+   "n_quantized_layers": 230,
+   "wall_s": 58.512065172195435
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 27.089567184448242,
+   "n_quantized_layers": 230,
+   "wall_s": 90.36572217941284
+  }
+ ],
+ "gemm": [
+  {
+   "backbone": "sdxl",
+   "images": 1,
+   "ms": {
+    "fp16": 22.961023803800344,
+    "int8": 24.084800504148006,
+    "fp8": 20.220671769231558
+   },
+   "int8_ratio": 1.0489427958417805,
+   "fp8_ratio": 0.8806520102071745
+  },
+  {
+   "backbone": "sdxl",
+   "images": 4,
+   "ms": {
+    "fp16": 56.34777566045523,
+    "int8": 66.54470346868038,
+    "fp8": 42.248576156795025
+   },
+   "int8_ratio": 1.180964158544085,
+   "fp8_ratio": 0.7497825009345489
+  },
+  {
+   "backbone": "sd15",
+   "images": 1,
+   "ms": {
+    "fp16": 3.4807039871811867,
+    "int8": 3.281312070786953,
+    "fp8": 3.7821120489388704
+   },
+   "int8_ratio": 0.9427150607668567,
+   "fp8_ratio": 1.0865939944527647
+  },
+  {
+   "backbone": "sd15",
+   "images": 4,
+   "ms": {
+    "fp16": 5.462112007662654,
+    "int8": 6.473087957128882,
+    "fp8": 5.051584012806416
+   },
+   "int8_ratio": 1.1850888352432094,
+   "fp8_ratio": 0.9248407952307973
+  }
+ ],
+ "errors": [
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp16",
+   "err": "le, name)\n            ^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/utils/import_utils.py\", line 1000, in __getattr__\n    module = self._get_module(self._class_to_module[name])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/utils/import_utils.py\", line 1012, in _get_module\n    raise RuntimeError(\nRuntimeError: Failed to import diffusers.models.transformers.pixart_transformer_2d because of the following error (look up to see its traceback):\nFailed to import diffusers.loaders.peft because of the following error (look up to see its traceback):\nCould not find `transformer-engine`.\n"
+  }
+ ]
+}

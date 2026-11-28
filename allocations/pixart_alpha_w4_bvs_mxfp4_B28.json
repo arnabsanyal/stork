@@ -1,0 +1,41 @@
+{
+ "schedule_t": [
+  999.0,
+  888.0,
+  777.0,
+  666.0000000000001,
+  555.0,
+  444.0,
+  333.00000000000006,
+  222.0,
+  111.00000000000004,
+  -1.0
+ ],
+ "options_per_step": [
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4"
+ ],
+ "options_per_bucket": [
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4"
+ ],
+ "solver": "ddim",
+ "budget": 28,
+ "cost": 27,
+ "method": "bvs_lin_mxfp4"
+}

@@ -1,0 +1,16 @@
+q allocations/pixart_alpha_w4_bvs_int8s_B40.json 1000 pixart_alpha 4
+q allocations/pixart_alpha_w8_bvs_int8s_B40.json 1000 pixart_alpha 8
+q allocations/sdxl_w4_bvs_int8s_B40.json 1000 sdxl 4
+q allocations/sdxl_w8_bvs_int8s_B40.json 1000 sdxl 8
+q allocations/pixart_alpha_w4_bvs_int8s_B40.json 1125 pixart_alpha 4
+q allocations/pixart_alpha_w8_bvs_int8s_B40.json 1125 pixart_alpha 8
+q allocations/sdxl_w4_bvs_int8s_B40.json 1125 sdxl 4
+q allocations/sdxl_w8_bvs_int8s_B40.json 1125 sdxl 8
+q allocations/pixart_alpha_w4_bvs_int8s_B40.json 1250 pixart_alpha 4
+q allocations/pixart_alpha_w8_bvs_int8s_B40.json 1250 pixart_alpha 8
+q allocations/sdxl_w4_bvs_int8s_B40.json 1250 sdxl 4
+q allocations/sdxl_w8_bvs_int8s_B40.json 1250 sdxl 8
+q allocations/pixart_alpha_w4_bvs_int8s_B40.json 1375 pixart_alpha 4
+q allocations/pixart_alpha_w8_bvs_int8s_B40.json 1375 pixart_alpha 8
+q allocations/sdxl_w4_bvs_int8s_B40.json 1375 sdxl 4
+q allocations/sdxl_w8_bvs_int8s_B40.json 1375 sdxl 8

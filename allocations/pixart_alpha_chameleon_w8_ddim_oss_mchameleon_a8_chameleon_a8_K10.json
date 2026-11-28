@@ -1,0 +1,48 @@
+{
+ "schedule_t": [
+  999.0,
+  935.2721921207972,
+  830.5655473686554,
+  752.8096722129915,
+  666.447229059641,
+  514.747359160809,
+  333.53965674894613,
+  163.92715243208178,
+  65.29595991828026,
+  15.523747970708023,
+  -1.0
+ ],
+ "nodes": [
+  0,
+  2,
+  5,
+  7,
+  9,
+  12,
+  15,
+  18,
+  21,
+  25,
+  32
+ ],
+ "options_per_bucket": [
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8"
+ ],
+ "solver": "ddim",
+ "budget": null,
+ "method": "oss_dp",
+ "student": "chameleon_a8",
+ "G": 32,
+ "fine": 6,
+ "P": 12,
+ "cost": 0.2859024107456207
+}

@@ -1,0 +1,107 @@
+{
+ "cases": [
+  {
+   "backbone": "pixart_alpha",
+   "wbits": 4,
+   "option": "dpm_chameleon_a8",
+   "B": 40,
+   "hyp": "H7",
+   "predict_o_wins": true,
+   "n": 500,
+   "arms": {
+    "o": "pixart_alpha_w4_dpm_chameleon_a8_B40",
+    "fp": "pixart_alpha_w4_dpm_fp_B40"
+   },
+   "KID": {
+    "o": 8.100823116963696,
+    "fp": 14.540941033672539
+   },
+   "dKID": {
+    "v": -6.440117916708843,
+    "lo": -7.601181342878682,
+    "hi": -5.28928358565014
+   },
+   "decisive_winner": "o",
+   "consistent": true
+  },
+  {
+   "backbone": "pixart_alpha",
+   "wbits": 4,
+   "option": "dpm_mxfp4",
+   "B": 40,
+   "hyp": "H7",
+   "predict_o_wins": false,
+   "n": 500,
+   "arms": {
+    "o": "pixart_alpha_w4_dpm_mxfp4_B40",
+    "fp": "pixart_alpha_w4_dpm_fp_B40"
+   },
+   "KID": {
+    "o": 124.7224022191582,
+    "fp": 14.540941033672539
+   },
+   "dKID": {
+    "v": 110.18146118548566,
+    "lo": 103.70437452541366,
+    "hi": 116.44669472963122
+   },
+   "decisive_winner": "fp",
+   "consistent": true
+  },
+  {
+   "backbone": "sdxl",
+   "wbits": 4,
+   "option": "dpm_chameleon_a8",
+   "B": 40,
+   "hyp": "H7",
+   "predict_o_wins": true,
+   "n": 500,
+   "arms": {
+    "o": "sdxl_w4_dpm_chameleon_a8_B40",
+    "fp": "sdxl_w4_dpm_fp_B40"
+   },
+   "KID": {
+    "o": 5.57004838768238,
+    "fp": 5.361759664489707
+   },
+   "dKID": {
+    "v": 0.20828872319267333,
+    "lo": -0.6600837078688304,
+    "hi": 1.1854701937609171
+   },
+   "decisive_winner": null,
+   "consistent": true
+  },
+  {
+   "backbone": "sdxl",
+   "wbits": 4,
+   "option": "dpm_mxfp4",
+   "B": 40,
+   "hyp": "H7",
+   "predict_o_wins": false,
+   "n": 500,
+   "arms": {
+    "o": "sdxl_w4_dpm_mxfp4_B40",
+    "fp": "sdxl_w4_dpm_fp_B40"
+   },
+   "KID": {
+    "o": 16.444872267174393,
+    "fp": 5.361759664489707
+   },
+   "dKID": {
+    "v": 11.083112602684686,
+    "lo": 9.144968933133502,
+    "hi": 13.378309198257185
+   },
+   "decisive_winner": "fp",
+   "consistent": true
+  }
+ ],
+ "summary": {
+  "H7": {
+   "cases": 4,
+   "decisive": 3,
+   "holds": true
+  }
+ }
+}

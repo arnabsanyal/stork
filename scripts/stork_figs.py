@@ -1,0 +1,351 @@
+"""STORK paper figures and tables, generated from the result JSONs and the per-image feature files.
+
+Writes paper/figs/*.pdf, paper/tables/*.tex (all auto-generated; do not edit by hand) and
+results/stork_paper_numbers.json (PickScore/CLIP deltas with paired-bootstrap CIs).
+usage: python scripts/stork_figs.py
+"""
+import json
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.colors import SymLogNorm, LinearSegmentedColormap  # noqa: E402
+import sys  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stork_style as S  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = os.path.join(ROOT, "results")
+FIG = os.path.join(ROOT, "paper", "figs")
+TAB = os.path.join(ROOT, "paper", "tables")
+FEATS = [os.path.join(ROOT, "data", "q1_feats")]
+os.makedirs(FIG, exist_ok=True)
+os.makedirs(TAB, exist_ok=True)
+
+# Paper colour code and style live in stork_style.py (shared with the concept figures).
+COL = {"fp": S.PREC["fp"], "8bit": S.THEME, "mxfp6": S.PREC["mxfp6"], "mxfp4": S.PREC["mxfp4"], "gray": S.MUTED}
+OPTCOL, MARK = S.OPTCOL, S.MARK
+LS = {"chameleon_a8": "-", "mxfp6": (0, (4, 1.5)), "mxfp4": (0, (1.2, 1.2))}
+OPTN = {"chameleon_a8": "A8 (Chameleon)", "mxfp8": "MXFP8", "int8s": "INT8 (static)", "mxfp6": "MXFP6",
+        "mxfp4": "MXFP4", "fp": "FP16"}
+BBN = {"pixart_alpha": r"PixArt-$\alpha$", "sdxl": "SDXL", "sd15": "SD1.5", "sd21b": "SD2.1-base",
+       "ds8": "DreamShaper-8", "rv51": "RV-5.1"}
+BBS = ["pixart_alpha", "sdxl", "sd15", "sd21b", "ds8", "rv51"]
+S.apply()
+
+
+def mfc(o):
+    return "white" if o in S.HOLLOW else OPTCOL[o]
+
+
+def J(name):
+    return json.load(open(os.path.join(RES, name)))
+
+
+def feats(arm):
+    for d in FEATS:
+        p = os.path.join(d, f"{arm}.npz")
+        if os.path.exists(p):
+            z = np.load(p)
+            return {k: z[k] for k in ("seeds", "pick", "clip")}
+    return None
+
+
+RNG = np.random.default_rng(0)
+
+
+def paired(o, f, key, boot=1000):
+    """mean(o[key]) - mean(f[key]) over common seeds, with a paired-bootstrap 95% CI."""
+    A, B = feats(o), feats(f)
+    if A is None or B is None:
+        return None
+    common = np.intersect1d(A["seeds"], B["seeds"])
+    common = common[(common >= 1000) & (common < 1500)]   # pre-registered eval prompts; FID-5k adds more seeds
+    ia = {s: i for i, s in enumerate(A["seeds"])}
+    ib = {s: i for i, s in enumerate(B["seeds"])}
+    d = A[key][[ia[s] for s in common]] - B[key][[ib[s] for s in common]]
+    idx = RNG.integers(0, len(d), (boot, len(d)))
+    bs = d[idx].mean(1)
+    lo, hi = np.percentile(bs, [2.5, 97.5])
+    return dict(v=float(d.mean()), lo=float(lo), hi=float(hi), n=int(len(d)))
+
+
+# ---------------------------------------------------------------- collect every equal-cost case
+cases = []
+for src, tag in (("bvs_report_orig.json", "main"), ("bvs_report_sd.json", "main"), ("bvs_report_rob.json", "rob"),
+                 ("bvs_report_dpm.json", "dpm"), ("bvs_report_diag.json", "diag")):
+    for c in J(src)["cases"]:
+        c = dict(c)
+        c["src"] = tag
+        c["B"] = c.get("B", 40)
+        c["opt"] = c["option"].replace("dpm_", "")
+        c["pick"] = paired(c["arms"]["o"], c["arms"]["fp"], "pick")
+        c["clipd"] = paired(c["arms"]["o"], c["arms"]["fp"], "clip")
+        cases.append(c)
+json.dump(cases, open(os.path.join(RES, "stork_paper_numbers.json"), "w"), indent=1)
+
+
+def get(bb, w, o, B=40, src=None):
+    for c in cases:
+        if c["backbone"] == bb and c["wbits"] == w and c["opt"] == o and c["B"] == B and (src is None or c["src"] == src):
+            return c
+    return None
+
+
+def dec(d):
+    return d is not None and (d["lo"] > 0 or d["hi"] < 0)
+
+
+def fmt(d, nd=2, star=True):
+    if d is None:
+        return "--"
+    s = f"{d['v']:+.{nd}f}".replace("-", "$-$").replace("+", "$+$")
+    return s + ("$^\\ast$" if star and dec(d) else "")
+
+
+def num(x, nd=2):
+    return f"{x:+.{nd}f}".replace("-", "$-$").replace("+", "$+$")
+
+
+def fci(d, nd=2):
+    if d is None:
+        return "--"
+    f = lambda x: f"{x:+.{nd}f}".replace("-", "$-$").replace("+", "$+$")  # noqa: E731
+    return f"{f(d['v'])} [{f(d['lo'])}, {f(d['hi'])}]"
+
+
+# ---------------------------------------------------------------- Table: the equal-cost map (B=40)
+rows = []
+for bb in BBS:
+    for w in (4, 8):
+        cells = []
+        for o in ("chameleon_a8", "mxfp6", "mxfp4"):
+            c = get(bb, w, o, 40, "main")
+            cells += [fmt(c["dKID"] if c else None), fmt(c["pick"] if c else None)]
+        fpk = get(bb, w, "chameleon_a8", 40, "main")
+        kfp = f"{fpk['KID']['fp']:.2f}" if fpk else "--"
+        rows.append(f"{BBN[bb] if w == 4 else ''} & W{w} & {kfp} & " + " & ".join(cells) + r" \\")
+    if bb == "sdxl":
+        rows.append(r"\midrule")
+with open(os.path.join(TAB, "map.tex"), "w") as f:
+    f.write("% auto-generated by scripts/stork_figs.py\n")
+    f.write(r"""\begin{tabular}{@{}llr rr rr rr@{}}
+\toprule
+ & & FP16 & \multicolumn{2}{c}{A8, $K{=}10$} & \multicolumn{2}{c}{MXFP6, $K{=}10$} & \multicolumn{2}{c}{MXFP4, $K{=}13/10$} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Backbone & $W$ & KID & $\Delta$KID & $\Delta$Pick & $\Delta$KID & $\Delta$Pick & $\Delta$KID & $\Delta$Pick \\
+\midrule
+""")
+    f.write("\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+
+# ---------------------------------------------------------------- Table: 8-bit robustness and budgets
+rows = []
+for B, o, w in [(40, "chameleon_a8", 4), (40, "chameleon_a8", 8), (40, "mxfp8", 4), (40, "mxfp8", 8),
+                (40, "int8s", 4), (40, "int8s", 8), (28, "chameleon_a8", 4), (28, "mxfp6", 4), (28, "mxfp4", 4),
+                (60, "chameleon_a8", 4), (60, "mxfp6", 4), (60, "mxfp4", 4)]:
+    cs = [get(bb, w, o, B, "rob") or get(bb, w, o, B, "main") for bb in ("pixart_alpha", "sdxl")]
+    rows.append(f"{B} & {OPTN[o]} & W{w} & " + " & ".join(f"{fci(c['dKID'])} & {fmt(c['pick'])}" if c else "-- & --"
+                                                          for c in cs) + r" \\")
+    if (B, o, w) in ((40, "int8s", 8), (28, "mxfp4", 4)):
+        rows.append(r"\midrule")
+with open(os.path.join(TAB, "robust.tex"), "w") as f:
+    f.write("% auto-generated by scripts/stork_figs.py\n")
+    f.write(r"""\begin{tabular}{@{}rll ll ll@{}}
+\toprule
+ & & & \multicolumn{2}{c}{PixArt-$\alpha$} & \multicolumn{2}{c}{SDXL} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$B$ & Option & $W$ & $\Delta$KID [95\% CI] & $\Delta$Pick & $\Delta$KID [95\% CI] & $\Delta$Pick \\
+\midrule
+""")
+    f.write("\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+
+# ---------------------------------------------------------------- Table: solver
+rows = []
+for bb in ("pixart_alpha", "sdxl"):
+    for o in ("chameleon_a8", "mxfp4"):
+        a, b = get(bb, 4, o, 40, "main"), get(bb, 4, o, 40, "dpm")
+        rows.append(f"{BBN[bb] if o == 'chameleon_a8' else ''} & {OPTN[o]} & {a['KID']['fp']:.2f} & {fci(a['dKID'])} & "
+                    f"{b['KID']['fp']:.2f} & {fci(b['dKID'])} & {fmt(b['pick'])}" + r" \\")
+with open(os.path.join(TAB, "solver.tex"), "w") as f:
+    f.write("% auto-generated by scripts/stork_figs.py\n")
+    f.write(r"""\begin{tabular}{@{}ll rl rll@{}}
+\toprule
+ & & \multicolumn{2}{c}{DDIM} & \multicolumn{3}{c}{DPM-Solver++(2M)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Backbone & Option & FP16 KID & $\Delta$KID [95\% CI] & FP16 KID & $\Delta$KID [95\% CI] & $\Delta$Pick \\
+\midrule
+""")
+    f.write("\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+
+# ---------------------------------------------------------------- Table + figure: confound check (PixArt W4)
+diag = [("diag_fp_K10", "FP16, $K{=}10$", "60"), ("diag_a16_K10", "W4A16, $K{=}10$", "--"),
+        ("chameleon_a8", "W4A8 (Chameleon), $K{=}10$", "40"), ("int8s", "W4 INT8 static, $K{=}10$", "40"),
+        ("mxfp8", "W4 MXFP8, $K{=}10$", "40")]
+rows = []
+conf = []
+for o, name, cost in diag:
+    c = get("pixart_alpha", 4, o, 40, "diag")
+    if c["n"] != 500:   # diag report ran after FID-5k seeds landed in this arm; use the n=500 main-report KID
+        m = get("pixart_alpha", 4, o, 40, "main")
+        c = dict(c, KID=m["KID"], dKID=m["dKID"], n=m["n"])
+    conf.append((o, c))
+    rows.append(f"{name} & {cost} & {c['KID']['o']:.2f} & {fci(c['dKID'])} & {fci(c['pick'], 3)}" + r" \\")
+with open(os.path.join(TAB, "confound.tex"), "w") as f:
+    f.write("% auto-generated by scripts/stork_figs.py\n")
+    f.write(r"""\begin{tabular}{@{}lr r ll@{}}
+\toprule
+Arm (PixArt-$\alpha$) & Cost & KID & $\Delta$KID vs FP16 $K{=}6$ & $\Delta$PickScore vs FP16 $K{=}6$ \\
+\midrule
+FP16, $K{=}6$ (reference) & 36 & """ + f"{conf[0][1]['KID']['fp']:.2f}" + r""" & -- & -- \\
+""")
+    f.write("\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+
+# ---------------------------------------------------------------- Table: predictors
+P = {(r["backbone"], r["wbits"], r["option"]): r for r in J("predict_bvs_check.json") + J("predict_bvs_newbb.json")}
+rows = []
+for bb in BBS:
+    for w in (4, 8):
+        for o in ("chameleon_a8", "mxfp6", "mxfp4"):
+            c, p = get(bb, w, o, 40, "main"), P.get((bb, w, o))
+            if c is None or p is None:
+                continue
+            obs = "o" if c["dKID"]["hi"] < 0 else ("FP" if c["dKID"]["lo"] > 0 else "tie")
+            pr = lambda k: "o" if p[k]["predict_o_wins"] else "FP"  # noqa: E731
+            mark = lambda k: (r"\checkmark" if pr(k) == obs else (r"$\times$" if obs != "tie" else "--"))  # noqa: E731
+            rows.append(f"{BBN[bb]} & W{w} & {OPTN[o]} & {num(p['P1']['rel'])} & {pr('P1')} {mark('P1')} & "
+                        f"{p['P4']['r_tmax']:.2f} & {p['P4']['score']:.2f} & {pr('P4')} {mark('P4')} & {obs}" + r" \\")
+with open(os.path.join(TAB, "predictors.tex"), "w") as f:
+    f.write("% auto-generated by scripts/stork_figs.py\n")
+    f.write(r"""\begin{tabular}{@{}lll rl rrl l@{}}
+\toprule
+Backbone & $W$ & Option & $\Delta J/J$ (P1) & P1 & $r_o(t_{\max})$ & P4 score & P4 & Observed \\
+\midrule
+""")
+    f.write("\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
+
+# ---------------------------------------------------------------- Figure: equal-cost map heatmap (KID | PickScore)
+colsp = [("chameleon_a8", 4), ("chameleon_a8", 8), ("mxfp6", 4), ("mxfp6", 8), ("mxfp4", 4), ("mxfp4", 8)]
+cm = LinearSegmentedColormap.from_list("div", S.DIVERGING)
+fig, axs = plt.subplots(1, 2, figsize=(6.9, 2.5), constrained_layout=True)
+for ax, key, title, norm in ((axs[0], "dKID", r"$\Delta$KID$\times10^3$ (option $-$ FP16)", SymLogNorm(3, vmin=-120, vmax=120)),
+                             (axs[1], "pick", r"$\Delta$PickScore (option $-$ FP16)", SymLogNorm(0.3, vmin=-3.5, vmax=3.5))):
+    M = np.full((len(BBS), len(colsp)), np.nan)
+    for i, bb in enumerate(BBS):
+        for j, (o, w) in enumerate(colsp):
+            c = get(bb, w, o, 40, "main")
+            if c and c[key]:
+                v = c[key]["v"]
+                M[i, j] = v if key == "pick" else -v   # colour: crimson = option wins, slate = FP16 wins
+                ax.text(j, i, (f"{v:+.2f}" if key == "pick" else f"{v:+.1f}") + ("" if dec(c[key]) else "\u2009\u00b7"),
+                        ha="center", va="center", fontsize=6.5,
+                        color=S.INK if abs(norm(M[i, j]) - 0.5) < 0.3 else "white")
+    ax.imshow(M, cmap=cm, norm=norm, aspect="auto")
+    ax.set_xticks(range(len(colsp)), [f"{OPTN[o].split(' ')[0]}\nW{w}" for o, w in colsp], fontsize=6.5)
+    ax.set_yticks(range(len(BBS)), [BBN[b] for b in BBS])
+    ax.grid(False)
+    ax.set_title(title, fontsize=8)
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.axhline(1.5, color="white", lw=2)
+fig.savefig(os.path.join(FIG, "map.pdf"))
+plt.close(fig)
+
+# ---------------------------------------------------------------- Figure: dKID vs budget
+fig, axs = plt.subplots(1, 2, figsize=(6.9, 2.5), layout="constrained")
+for ax, bb in zip(axs, ("pixart_alpha", "sdxl")):
+    for k, o in enumerate(("chameleon_a8", "mxfp6", "mxfp4")):
+        xs, ys, lo, hi = [], [], [], []
+        for B in (28, 40, 60):
+            c = get(bb, 4, o, B, "main" if B == 40 else "rob")
+            if c:
+                xs.append(B + (k - 1) * 0.8)
+                ys.append(c["dKID"]["v"])
+                lo.append(c["dKID"]["v"] - c["dKID"]["lo"])
+                hi.append(c["dKID"]["hi"] - c["dKID"]["v"])
+        ax.errorbar(xs, ys, yerr=[lo, hi], color=OPTCOL[o], marker=MARK[o], ms=4.5, lw=1.4, capsize=2, ls=LS[o],
+                    label=OPTN[o], mec=S.INK if o == "mxfp4" else "white", mew=0.5)
+    ax.axhline(0, color=S.INK2, lw=0.8)
+    ax.set_yscale("symlog", linthresh=10)
+    ax.set_xticks([28, 40, 60])
+    ax.set_xlabel("budget $B$ (B200 units; FP16 $K=B/6$)")
+    ax.set_title(f"{BBN[bb]}, W4", fontsize=8)
+    ax.text(0.99, 0.02, r"below 0: option wins", transform=ax.transAxes, fontsize=6.5, color=S.INK2, ha="right")
+axs[0].set_ylabel(r"$\Delta$KID$\times10^3$ vs FP16 (symlog)")
+fig.legend(*axs[0].get_legend_handles_labels(), loc="outside upper center", ncol=3, fontsize=7)
+fig.savefig(os.path.join(FIG, "budget.pdf"))
+plt.close(fig)
+
+# ---------------------------------------------------------------- Figure: 8-bit quantizer forest plot (KID | PickScore)
+items = [(bb, o, w) for bb in ("pixart_alpha", "sdxl") for o in ("chameleon_a8", "mxfp8", "int8s") for w in (4, 8)]
+fig, axs = plt.subplots(1, 2, figsize=(6.9, 2.9), sharey=True, layout="constrained")
+for ax, key, lab in ((axs[0], "dKID", r"$\Delta$KID$\times10^3$ (< 0: 8-bit wins)"),
+                     (axs[1], "pick", r"$\Delta$PickScore (> 0: 8-bit wins)")):
+    for i, (bb, o, w) in enumerate(items):
+        c = get(bb, w, o, 40, "rob") or get(bb, w, o, 40, "main")
+        d = c[key]
+        y = len(items) - 1 - i
+        ax.errorbar(d["v"], y, xerr=[[d["v"] - d["lo"]], [d["hi"] - d["v"]]], fmt=MARK[o], color=OPTCOL[o], ms=4.5,
+                    capsize=2, lw=1.1, mfc=mfc(o), mec=OPTCOL[o], mew=1.0,
+                    label=OPTN[o] if i < 6 and w == 4 else None)
+    ax.axvline(0, color=S.INK2, lw=0.8)
+    ax.axhline(5.5, color=S.RULE, lw=0.8)
+    ax.set_xlabel(lab)
+axs[0].set_yticks(range(len(items)), [f"{BBN[bb]} {OPTN[o].split(' ')[0]} W{w}" for bb, o, w in items][::-1],
+                  fontsize=6.5)
+fig.legend(*axs[0].get_legend_handles_labels(), loc="outside upper center", ncol=3, fontsize=7)
+fig.savefig(os.path.join(FIG, "robust_8bit.pdf"))
+plt.close(fig)
+
+# ---------------------------------------------------------------- Figure: confound (KID | PickScore)
+fig, axs = plt.subplots(1, 2, figsize=(6.9, 1.9), sharey=True, constrained_layout=True)
+names = ["FP16 $K$10", "W4A16 $K$10", "W4A8 $K$10", "W4 INT8s $K$10", "W4 MXFP8 $K$10"]
+colors = [COL["fp"], "#A6A6A6", S.THEME, S.THEME, S.THEME_DARK]
+hatch = [None, None, None, "/////", None]
+for ax, key, lab in ((axs[0], "dKID", r"$\Delta$KID$\times10^3$ vs FP16 $K$6"),
+                     (axs[1], "pick", r"$\Delta$PickScore vs FP16 $K$6")):
+    for i, (o, c) in enumerate(conf):
+        d = c[key]
+        y = len(conf) - 1 - i
+        ax.barh(y, d["v"], color="white" if hatch[i] else colors[i], height=0.62, hatch=hatch[i],
+                edgecolor=colors[i] if hatch[i] else "white", linewidth=0.8 if hatch[i] else 1)
+        ax.errorbar(d["v"], y, xerr=[[d["v"] - d["lo"]], [d["hi"] - d["v"]]], color=S.INK, lw=0.8, capsize=2)
+    ax.axvline(0, color=S.INK2, lw=0.8)
+    ax.set_xlabel(lab)
+    ax.grid(axis="y", visible=False)
+axs[0].set_yticks(range(len(conf)), names[::-1])
+fig.savefig(os.path.join(FIG, "confound.pdf"))
+plt.close(fig)
+
+# ---------------------------------------------------------------- Figure: forward-table error ratio r_o(t)
+fig, axs = plt.subplots(1, 2, figsize=(6.9, 2.1), sharey=True, constrained_layout=True)
+for ax, bb in zip(axs, ("pixart_alpha", "sdxl")):
+    F = np.load(os.path.join(ROOT, "tables", f"{bb}_chameleon_w4_forward.npz"))
+    t = np.asarray(F["grid_t"], float)
+    order = np.argsort(t)
+    ends = [1.0]
+    for o in ("mxfp4", "chameleon_a8", "mxfp6"):
+        r = F[f"Deps/{o}"] / F["Deps/fp"]
+        ax.plot(t[order], r[order], color=OPTCOL[o], lw=1.6, ls=LS[o], label=OPTN[o])
+        end = r[order][-1]
+        if all(abs(end / e - 1) > 0.15 for e in ends):
+            ax.annotate(f"{end:.1f}$\\times$", (t[order][-1], end), textcoords="offset points",
+                        xytext=(2, 0), fontsize=6.5, color=S.INK2, va="center")
+        ends.append(end)
+    ax.set_yscale("log")
+    ax.axhline(1, color=S.INK2, lw=0.8)
+    ax.set_xlabel("timestep $t$ (noise $\\rightarrow$)")
+    ax.set_title(f"{BBN[bb]}, W4", fontsize=8)
+    ax.set_xlim(0, 1060)
+axs[0].set_ylabel(r"$r_o(t)=D_\epsilon^{o}/D_\epsilon^{\rm FP}$")
+axs[0].legend(fontsize=7, loc="upper left")
+fig.savefig(os.path.join(FIG, "error_ratio.pdf"))
+plt.close(fig)
+
+for c in cases:
+    if c["src"] in ("main",) and c["backbone"] in ("pixart_alpha", "sdxl"):
+        print(c["backbone"], c["wbits"], c["opt"], f"dKID {c['dKID']['v']:+.2f}", "pick", c["pick"] and f"{c['pick']['v']:+.3f}")
+print("wrote", sorted(os.listdir(FIG)), sorted(os.listdir(TAB)))

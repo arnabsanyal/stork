@@ -1,0 +1,90 @@
+{
+ "backbone": "pixart_alpha",
+ "wbits": 8,
+ "solver": "ddim",
+ "method": "elbo_dp",
+ "budget": null,
+ "nfe_target": 10,
+ "nodes": [
+  0,
+  17,
+  33,
+  44,
+  51,
+  56,
+  61,
+  66,
+  73,
+  83,
+  100
+ ],
+ "schedule_t": [
+  999.0,
+  818.4903723491526,
+  602.7651494308095,
+  409.9671122273501,
+  273.53084715341873,
+  186.2076699871493,
+  118.93556732309135,
+  72.79812709838058,
+  34.672358466630186,
+  10.246974316477251,
+  -1.0
+ ],
+ "options_per_bucket": [
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8"
+ ],
+ "option_cost_rel": {
+  "chameleon_a8": 1.0,
+  "mxfp6": 1.0,
+  "mxfp4": 1.0
+ },
+ "option_cost_int": {
+  "chameleon_a8": 10,
+  "mxfp6": 10,
+  "mxfp4": 10
+ },
+ "device": "b200",
+ "operand_rule": "max",
+ "terms": {
+  "J": 1456897.169992052,
+  "incoherent": 1411313.8865671125,
+  "truncation": 43616.661565786795,
+  "quant_incoherent": 1367697.2250013258,
+  "coherent": 45583.28342493939,
+  "coherent_sum": 1939.009975797061,
+  "rho_bar": 0.012123988560162283,
+  "cost": 100,
+  "nfe": 10,
+  "elbo_edge_cost": {
+   "fp": 878103.9836055487,
+   "chameleon_a8": 890525.7673016333,
+   "mxfp6": 880665.0275619121,
+   "mxfp4": 988680.8971001334
+  },
+  "elbo_option": "chameleon_a8",
+  "elbo_weight": "sigmoid_b0",
+  "J_full": 1456897.169992052
+ },
+ "mm_history": [],
+ "alt_history": [],
+ "seconds": 0.2787144184112549,
+ "flags": {
+  "no_coherent": false,
+  "no_phi": false,
+  "no_trunc": false,
+  "rho_const": null,
+  "one_shot": false,
+  "allowed": null,
+  "phi_at": "end"
+ }
+}

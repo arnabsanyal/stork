@@ -1,0 +1,216 @@
+{
+ "cases": [
+  {
+   "backbone": "pixart_alpha",
+   "option": "chameleon_a8",
+   "n": 5000,
+   "arms": {
+    "o": "pixart_alpha_w4_bvs_chameleon_a8_B40",
+    "fp": "pixart_alpha_w4_jdp_lin_fp_B40"
+   },
+   "FID": {
+    "chameleon_a8": 30.939617337814923,
+    "fp": 39.192530236135326
+   },
+   "KID": {
+    "chameleon_a8": 10.14269468409612,
+    "fp": 15.853632941010165
+   },
+   "dFID": {
+    "v": -8.252912898320403,
+    "lo": -8.63231619804856,
+    "hi": -7.460875346312173,
+    "decisive": true,
+    "winner": "o"
+   },
+   "dKID": {
+    "v": -5.710938256914044,
+    "lo": -6.106698387015563,
+    "hi": -5.361984531757358,
+    "decisive": true,
+    "winner": "o"
+   },
+   "agree": true
+  },
+  {
+   "backbone": "pixart_alpha",
+   "option": "mxfp6",
+   "n": 5000,
+   "arms": {
+    "o": "pixart_alpha_w4_jdp_lin_mxfp6_B40",
+    "fp": "pixart_alpha_w4_jdp_lin_fp_B40"
+   },
+   "FID": {
+    "mxfp6": 47.88135938179835,
+    "fp": 39.192530236135326
+   },
+   "KID": {
+    "mxfp6": 21.795738392097253,
+    "fp": 15.853632941010165
+   },
+   "dFID": {
+    "v": 8.688829145663021,
+    "lo": 7.951776768332245,
+    "hi": 9.152959473682534,
+    "decisive": true,
+    "winner": "fp"
+   },
+   "dKID": {
+    "v": 5.942105451087087,
+    "lo": 5.570536519215996,
+    "hi": 6.3410435460864,
+    "decisive": true,
+    "winner": "fp"
+   },
+   "agree": true
+  },
+  {
+   "backbone": "pixart_alpha",
+   "option": "mxfp4",
+   "n": 5000,
+   "arms": {
+    "o": "pixart_alpha_w4_bvs_mxfp4_B40",
+    "fp": "pixart_alpha_w4_jdp_lin_fp_B40"
+   },
+   "FID": {
+    "mxfp4": 185.4705831957953,
+    "fp": 39.192530236135326
+   },
+   "KID": {
+    "mxfp4": 126.2946120138202,
+    "fp": 15.853632941010165
+   },
+   "dFID": {
+    "v": 146.27805295966,
+    "lo": 143.8579551349933,
+    "hi": 146.94919791373513,
+    "decisive": true,
+    "winner": "fp"
+   },
+   "dKID": {
+    "v": 110.44097907281004,
+    "lo": 108.66914681621684,
+    "hi": 112.40971043069445,
+    "decisive": true,
+    "winner": "fp"
+   },
+   "agree": true
+  },
+  {
+   "backbone": "sdxl",
+   "option": "chameleon_a8",
+   "n": 5000,
+   "arms": {
+    "o": "sdxl_w4_bvs_chameleon_a8_B40",
+    "fp": "sdxl_w4_bvs_fp_B40"
+   },
+   "FID": {
+    "chameleon_a8": 21.097519973230305,
+    "fp": 24.986951429290343
+   },
+   "KID": {
+    "chameleon_a8": 4.559160722636957,
+    "fp": 7.325978736864691
+   },
+   "dFID": {
+    "v": -3.889431456060038,
+    "lo": -4.315025558494976,
+    "hi": -3.1403586712357368,
+    "decisive": true,
+    "winner": "o"
+   },
+   "dKID": {
+    "v": -2.7668180142277343,
+    "lo": -3.0258635610396767,
+    "hi": -2.54723238704736,
+    "decisive": true,
+    "winner": "o"
+   },
+   "agree": true
+  },
+  {
+   "backbone": "sdxl",
+   "option": "mxfp6",
+   "n": 5000,
+   "arms": {
+    "o": "sdxl_w4_jdp_lin_mxfp6_B40",
+    "fp": "sdxl_w4_bvs_fp_B40"
+   },
+   "FID": {
+    "mxfp6": 19.639597740283648,
+    "fp": 24.986951429290343
+   },
+   "KID": {
+    "mxfp6": 4.952670758789246,
+    "fp": 7.325978736864691
+   },
+   "dFID": {
+    "v": -5.347353689006695,
+    "lo": -5.868894411479962,
+    "hi": -4.781944671926428,
+    "decisive": true,
+    "winner": "o"
+   },
+   "dKID": {
+    "v": -2.373307978075445,
+    "lo": -2.7366629002406606,
+    "hi": -2.032200921368821,
+    "decisive": true,
+    "winner": "o"
+   },
+   "agree": true
+  },
+  {
+   "backbone": "sdxl",
+   "option": "mxfp4",
+   "n": 5000,
+   "arms": {
+    "o": "sdxl_w4_bvs_mxfp4_B40",
+    "fp": "sdxl_w4_bvs_fp_B40"
+   },
+   "FID": {
+    "mxfp4": 46.246134477023986,
+    "fp": 24.986951429290343
+   },
+   "KID": {
+    "mxfp4": 18.88705656778944,
+    "fp": 7.325978736864691
+   },
+   "dFID": {
+    "v": 21.259183047733643,
+    "lo": 20.50878161402483,
+    "hi": 22.263534986962327,
+    "decisive": true,
+    "winner": "fp"
+   },
+   "dKID": {
+    "v": 11.561077830924749,
+    "lo": 10.97477971381946,
+    "hi": 12.161872711700717,
+    "decisive": true,
+    "winner": "fp"
+   },
+   "agree": true
+  }
+ ],
+ "arm_n": {
+  "pixart_alpha_w4_jdp_lin_fp_B40": 5000,
+  "pixart_alpha_w4_bvs_chameleon_a8_B40": 5000,
+  "pixart_alpha_w4_jdp_lin_mxfp6_B40": 5000,
+  "pixart_alpha_w4_bvs_mxfp4_B40": 5000,
+  "sdxl_w4_bvs_fp_B40": 5000,
+  "sdxl_w4_bvs_chameleon_a8_B40": 5000,
+  "sdxl_w4_jdp_lin_mxfp6_B40": 5000,
+  "sdxl_w4_bvs_mxfp4_B40": 5000
+ },
+ "H8": {
+  "agree": 6,
+  "cases": 6,
+  "holds": true
+ },
+ "boot": 500,
+ "seeds": [
+  1000,
+  6000
+ ]
+}

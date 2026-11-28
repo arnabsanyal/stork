@@ -1,0 +1,35 @@
+{
+ "schedule_t": [
+  999.0,
+  832.5,
+  666.0000000000001,
+  499.5,
+  333.00000000000006,
+  166.49999999999997,
+  -1.0
+ ],
+ "options_per_step": [
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp"
+ ],
+ "options_per_bucket": [
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp",
+  "fp"
+ ],
+ "solver": "dpmpp_2m",
+ "budget": 40,
+ "cost": 36,
+ "method": "dpm_lin_fp"
+}

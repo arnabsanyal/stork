@@ -1,0 +1,29 @@
+# Paths read by generate.py, forward_table.py, oss_dp.py, joint_dp.py, calib_int8s.py and count_model.py.
+# Relative paths are resolved from the repository root; run the scripts from there.
+#
+# Chameleon calibration artifacts (weight formats and the per-timestep activation LUT of the 8-bit option).
+# They ship in the release asset stork-assets.tar.gz (unpack it in the repository root), or can be recreated:
+#   SDXL and PixArt-alpha: Chameleon's calibration (third_party/Chameleon, 64 calibration prompts)
+#   SD1.5, SD2.1-base, DreamShaper-8, Realistic-Vision-5.1: python scripts/calibrate_sd.py <backbone> <wbits>
+CHAMELEON_ARTIFACTS:
+  sdxl:
+    w8: {weights: data/chameleon_artifacts/sdxl_w8a8_weights.pt, lut: data/chameleon_artifacts/sdxl_w8a8_lut.pt}
+    w4: {weights: data/chameleon_artifacts/sdxl_w4a8_weights.pt, lut: data/chameleon_artifacts/sdxl_w4a8_lut.pt}
+  pixart_alpha:
+    w4: {weights: data/chameleon_artifacts/dit_w4a8_weights.pt}   # LUT embedded
+    w8: {weights: data/chameleon_artifacts/dit_w8a8_weights.pt}
+  sd15:
+    w4: {weights: data/chameleon_artifacts/sd15_w4a8_weights.pt, lut: data/chameleon_artifacts/sd15_w4a8_lut.pt}
+    w8: {weights: data/chameleon_artifacts/sd15_w8a8_weights.pt, lut: data/chameleon_artifacts/sd15_w8a8_lut.pt}
+  sd21b:
+    w4: {weights: data/chameleon_artifacts/sd21b_w4a8_weights.pt, lut: data/chameleon_artifacts/sd21b_w4a8_lut.pt}
+    w8: {weights: data/chameleon_artifacts/sd21b_w8a8_weights.pt, lut: data/chameleon_artifacts/sd21b_w8a8_lut.pt}
+  ds8:
+    w4: {weights: data/chameleon_artifacts/ds8_w4a8_weights.pt, lut: data/chameleon_artifacts/ds8_w4a8_lut.pt}
+    w8: {weights: data/chameleon_artifacts/ds8_w8a8_weights.pt, lut: data/chameleon_artifacts/ds8_w8a8_lut.pt}
+  rv51:
+    w4: {weights: data/chameleon_artifacts/rv51_w4a8_weights.pt, lut: data/chameleon_artifacts/rv51_w4a8_lut.pt}
+    w8: {weights: data/chameleon_artifacts/rv51_w8a8_weights.pt, lut: data/chameleon_artifacts/rv51_w8a8_lut.pt}
+
+# COCO-2014: val2014/ images and annotations/captions_val2014.json
+COCO_ROOT: data/coco

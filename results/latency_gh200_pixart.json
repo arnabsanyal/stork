@@ -1,0 +1,139 @@
+{
+ "gpu": "NVIDIA GH200 120GB",
+ "torch": "2.11.0+cu130",
+ "runs": [
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 1,
+   "ms": 35.27145767211914,
+   "n_quantized_layers": 0,
+   "wall_s": 0.8799662590026855
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 4,
+   "ms": 133.95167541503906,
+   "n_quantized_layers": 0,
+   "wall_s": 3.345519542694092
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 1,
+   "ms": 30.044448852539062,
+   "n_quantized_layers": 0,
+   "wall_s": 29.233964920043945
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 4,
+   "ms": 115.84537506103516,
+   "n_quantized_layers": 0,
+   "wall_s": 40.68746042251587
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 128.64816284179688,
+   "n_quantized_layers": 290,
+   "wall_s": 3.2170145511627197
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 476.9093322753906,
+   "n_quantized_layers": 290,
+   "wall_s": 11.922634601593018
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 42.5728645324707,
+   "n_quantized_layers": 290,
+   "wall_s": 66.06924295425415
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 149.6231689453125,
+   "n_quantized_layers": 290,
+   "wall_s": 91.4427502155304
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 66.10995483398438,
+   "n_quantized_layers": 290,
+   "wall_s": 1.6581437587738037
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 227.32083129882812,
+   "n_quantized_layers": 290,
+   "wall_s": 5.684390544891357
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 31.94870376586914,
+   "n_quantized_layers": 290,
+   "wall_s": 57.83455014228821
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 112.39494323730469,
+   "n_quantized_layers": 290,
+   "wall_s": 77.31157159805298
+  }
+ ],
+ "gemm": [
+  {
+   "backbone": "pixart_alpha",
+   "images": 1,
+   "ms": {
+    "fp16": 20.380159460008144,
+    "int8": 21.1540162935853,
+    "fp8": 17.570079796016216
+   },
+   "int8_ratio": 1.0379710882584452,
+   "fp8_ratio": 0.8621168951348919
+  },
+  {
+   "backbone": "pixart_alpha",
+   "images": 4,
+   "ms": {
+    "fp16": 55.69820803031325,
+    "int8": 61.299777660518885,
+    "fp8": 38.32851129770279
+   },
+   "int8_ratio": 1.1005700152356253,
+   "fp8_ratio": 0.6881462196565253
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,37 @@
+{
+ "schedule_t": [
+  999.0,
+  856.2857142857143,
+  713.5714285714286,
+  570.8571428571428,
+  428.14285714285717,
+  285.4285714285714,
+  142.71428571428575,
+  -1.0
+ ],
+ "options_per_step": [
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8"
+ ],
+ "options_per_bucket": [
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8",
+  "chameleon_a8"
+ ],
+ "solver": "ddim",
+ "budget": 28,
+ "cost": 28,
+ "method": "bvs_lin_chameleon_a8"
+}

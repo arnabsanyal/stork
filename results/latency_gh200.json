@@ -1,0 +1,364 @@
+{
+ "gpu": "NVIDIA GH200 120GB",
+ "torch": "2.11.0+cu130",
+ "runs": [
+  {
+   "backbone": "sdxl",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 1,
+   "ms": 72.55433654785156,
+   "n_quantized_layers": 0,
+   "wall_s": 1.80198073387146
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 4,
+   "ms": 140.2590789794922,
+   "n_quantized_layers": 0,
+   "wall_s": 3.500452756881714
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 1,
+   "ms": 48.99308776855469,
+   "n_quantized_layers": 0,
+   "wall_s": 75.18368315696716
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 4,
+   "ms": 116.36124420166016,
+   "n_quantized_layers": 0,
+   "wall_s": 102.36716508865356
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 179.27276611328125,
+   "n_quantized_layers": 754,
+   "wall_s": 4.4554970264434814
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 495.5255126953125,
+   "n_quantized_layers": 754,
+   "wall_s": 12.388184785842896
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 51.474464416503906,
+   "n_quantized_layers": 754,
+   "wall_s": 154.23933124542236
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 144.88479614257812,
+   "n_quantized_layers": 754,
+   "wall_s": 217.56826162338257
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 155.8880615234375,
+   "n_quantized_layers": 754,
+   "wall_s": 3.914923906326294
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 237.9534454345703,
+   "n_quantized_layers": 754,
+   "wall_s": 5.947242259979248
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 68.66643524169922,
+   "n_quantized_layers": 754,
+   "wall_s": 167.30449080467224
+  },
+  {
+   "backbone": "sdxl",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 136.16700744628906,
+   "n_quantized_layers": 754,
+   "wall_s": 207.85858798027039
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 1,
+   "ms": 28.9671688079834,
+   "n_quantized_layers": 0,
+   "wall_s": 0.7260887622833252
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 4,
+   "ms": 32.42863845825195,
+   "n_quantized_layers": 0,
+   "wall_s": 0.7981030941009521
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 1,
+   "ms": 20.407712936401367,
+   "n_quantized_layers": 0,
+   "wall_s": 46.79386377334595
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 4,
+   "ms": 23.023616790771484,
+   "n_quantized_layers": 0,
+   "wall_s": 58.171891927719116
+  },
+  {
+   "backbone": "sd15",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 57.53081512451172,
+   "n_quantized_layers": 230,
+   "wall_s": 1.4481899738311768
+  },
+  {
+   "backbone": "sd15",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 77.92886352539062,
+   "n_quantized_layers": 230,
+   "wall_s": 1.9552772045135498
+  },
+  {
+   "backbone": "sd15",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 19.61724853515625,
+   "n_quantized_layers": 230,
+   "wall_s": 67.57606267929077
+  },
+  {
+   "backbone": "sd15",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 28.221824645996094,
+   "n_quantized_layers": 230,
+   "wall_s": 94.60842370986938
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 1,
+   "ms": 51.88252639770508,
+   "n_quantized_layers": 230,
+   "wall_s": 1.315697193145752
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 4,
+   "ms": 57.817054748535156,
+   "n_quantized_layers": 230,
+   "wall_s": 1.4285619258880615
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 1,
+   "ms": 25.24064064025879,
+   "n_quantized_layers": 230,
+   "wall_s": 68.40247535705566
+  },
+  {
+   "backbone": "sd15",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 4,
+   "ms": 28.720064163208008,
+   "n_quantized_layers": 230,
+   "wall_s": 94.55366039276123
+  }
+ ],
+ "gemm": [
+  {
+   "backbone": "sdxl",
+   "images": 1,
+   "ms": {
+    "fp16": 32.7224957048893,
+    "int8": 31.892543502151966,
+    "fp8": 35.80038448423147
+   },
+   "int8_ratio": 0.9746366472098483,
+   "fp8_ratio": 1.0940603310670551
+  },
+  {
+   "backbone": "sdxl",
+   "images": 4,
+   "ms": {
+    "fp16": 63.86208011209965,
+    "int8": 73.21158277988434,
+    "fp8": 54.698047414422035
+   },
+   "int8_ratio": 1.1464014741044002,
+   "fp8_ratio": 0.856502752782377
+  },
+  {
+   "backbone": "sd15",
+   "images": 1,
+   "ms": {
+    "fp16": 6.506336003541946,
+    "int8": 5.823872048407793,
+    "fp8": 7.798880062997341
+   },
+   "int8_ratio": 0.8951077911188985,
+   "fp8_ratio": 1.1986592851570768
+  },
+  {
+   "backbone": "sd15",
+   "images": 4,
+   "ms": {
+    "fp16": 7.937343966215849,
+    "int8": 8.026848062872887,
+    "fp8": 8.42816000431776
+   },
+   "int8_ratio": 1.011276328333256,
+   "fp8_ratio": 1.0618363069801433
+  }
+ ],
+ "errors": [
+  {
+   "backbone": "pixart_alpha",
+   "stage": "gemm",
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "stage": "gemm",
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 1,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp16",
+   "mode": "eager",
+   "images": 4,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 1,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp16",
+   "mode": "compile",
+   "images": 4,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 1,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "eager",
+   "images": 4,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 1,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "int8",
+   "mode": "compile",
+   "images": 4,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 1,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "eager",
+   "images": 4,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 1,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  },
+  {
+   "backbone": "pixart_alpha",
+   "variant": "fp8",
+   "mode": "compile",
+   "images": 4,
+   "err": "  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<env>/lib/python3.12/site-packages/diffusers/models/embeddings.py\", line 2180, in forward\n    resolution_emb = self.additional_condition_proj(resolution.flatten()).to(hidden_dtype)\n                                                    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'flatten'\n"
+  }
+ ]
+}

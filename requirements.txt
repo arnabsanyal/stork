@@ -1,0 +1,17 @@
+# Python 3.12. Install PyTorch 2.11 for your CUDA first (README, "Installing dependencies"), then:
+#   pip install -r requirements.txt
+diffusers==0.37.1
+transformers==5.5.4
+huggingface_hub
+safetensors
+accelerate
+sentencepiece
+clean-fid==0.1.35
+torchmetrics==1.9.0
+lpips==0.1.4
+numpy>=2.4
+scipy>=1.17
+pyyaml
+pillow
+matplotlib
+pytest

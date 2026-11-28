@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Downloads and generated data (README, "Paths and data")
+/third_party/
+/models/
+/data/
+/stork-assets.tar.gz
+
+# Large measurement tables from the release asset
+tables/*_chameleon_w4.npz
+tables/*_chameleon_w8.npz
+
+# Regenerated figures and tables (scripts/stork_figs.py, stork_concept_figs.py, cost_table.py, stork_latency_table.py)
+paper/figs/*.pdf
+paper/figs/concept/*
+!paper/figs/concept/.gitkeep
+paper/tables/*.tex
+
+# Run logs
+results/*.jsonl
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

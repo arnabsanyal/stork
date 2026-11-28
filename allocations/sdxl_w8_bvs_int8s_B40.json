@@ -1,0 +1,43 @@
+{
+ "schedule_t": [
+  999.0,
+  899.1,
+  799.2,
+  699.3,
+  599.4,
+  499.5,
+  399.6,
+  299.70000000000005,
+  199.79999999999995,
+  99.89999999999998,
+  -1.0
+ ],
+ "options_per_step": [
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s"
+ ],
+ "options_per_bucket": [
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s",
+  "int8s"
+ ],
+ "solver": "ddim",
+ "budget": 40,
+ "cost": 40,
+ "method": "bvs_lin_int8s"
+}

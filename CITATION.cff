@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "STORK: STeps Or Reduced-precision Kernels?"
+authors:
+  - family-names: Sanyal
+    given-names: Arnab
+    affiliation: "The University of Texas at Austin"
+  - family-names: Chinchali
+    given-names: Sandeep P.
+    affiliation: "The University of Texas at Austin"
+repository-code: "https://github.com/arnabsanyal/stork"
+url: "https://arnabsanyal.com/preprint/stork.html"
+license: MIT
+version: "1.0"
+keywords:
+  - diffusion models
+  - sampling schedules
+  - quantization
+  - microscaling formats
+  - evidence lower bound

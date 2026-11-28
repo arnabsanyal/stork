@@ -1,0 +1,41 @@
+{
+ "schedule_t": [
+  999.0,
+  929.5789575236379,
+  852.4410464323419,
+  718.2761591816052,
+  557.52017679118,
+  376.52329955677595,
+  162.00112577192127,
+  32.338549885318,
+  1.2589559832175807,
+  -1.0
+ ],
+ "options_per_step": [
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4"
+ ],
+ "options_per_bucket": [
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4"
+ ],
+ "solver": "ddim",
+ "budget": 28,
+ "cost": 27,
+ "method": "jdp_dpT_mxfp4"
+}
