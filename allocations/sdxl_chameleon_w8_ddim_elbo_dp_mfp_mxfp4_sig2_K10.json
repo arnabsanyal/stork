@@ -1,0 +1,90 @@
+{
+ "backbone": "sdxl",
+ "wbits": 8,
+ "solver": "ddim",
+ "method": "elbo_dp",
+ "budget": null,
+ "nfe_target": 10,
+ "nodes": [
+  0,
+  28,
+  40,
+  47,
+  52,
+  57,
+  61,
+  66,
+  73,
+  84,
+  100
+ ],
+ "schedule_t": [
+  999.0,
+  626.8435459900128,
+  405.4945420501673,
+  275.53697028758893,
+  194.25642600799068,
+  128.43641126623947,
+  88.18907119140572,
+  52.381882133365316,
+  23.317531614979334,
+  5.484027847901337,
+  -1.0
+ ],
+ "options_per_bucket": [
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4",
+  "mxfp4"
+ ],
+ "option_cost_rel": {
+  "chameleon_a8": 1.0,
+  "mxfp6": 1.0,
+  "mxfp4": 1.0
+ },
+ "option_cost_int": {
+  "chameleon_a8": 10,
+  "mxfp6": 10,
+  "mxfp4": 10
+ },
+ "device": "b200",
+ "operand_rule": "max",
+ "terms": {
+  "J": 6717131.551760242,
+  "incoherent": 6597305.815254953,
+  "truncation": 870413.2193341964,
+  "quant_incoherent": 5726892.595920756,
+  "coherent": 119825.73650528923,
+  "coherent_sum": 3301.844326698479,
+  "rho_bar": 0.010990992712798657,
+  "cost": 100,
+  "nfe": 10,
+  "elbo_edge_cost": {
+   "fp": 153740.00732670666,
+   "chameleon_a8": 156834.51873415767,
+   "mxfp6": 154669.9078196524,
+   "mxfp4": 168588.39345924492
+  },
+  "elbo_option": "fp",
+  "elbo_weight": "sigmoid_b2",
+  "J_full": 6717131.551760242
+ },
+ "mm_history": [],
+ "alt_history": [],
+ "seconds": 0.06252861022949219,
+ "flags": {
+  "no_coherent": false,
+  "no_phi": false,
+  "no_trunc": false,
+  "rho_const": null,
+  "one_shot": false,
+  "allowed": null,
+  "phi_at": "end"
+ }
+}

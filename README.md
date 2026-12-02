@@ -5,11 +5,13 @@
 <p align="center">
   <a href="#cite-this-work"><img src="https://img.shields.io/badge/Cite-BibTeX-blueviolet.svg" alt="Cite this work"></a>
   <a href="https://arnabsanyal.com/preprint/stork.html"><img src="https://img.shields.io/badge/Project-Page-EF6461.svg" alt="Project page"></a>
-  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b.svg" alt="arXiv: coming soon">
+  <a href="https://arxiv.org/abs/2612.02199"><img src="https://img.shields.io/badge/arXiv-2612.02199-b31b1b.svg" alt="arXiv 2612.02199"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.12-blue.svg" alt="Python 3.12">
   <img src="https://img.shields.io/badge/PyTorch-2.11-ee4c2c.svg" alt="PyTorch 2.11">
   <img src="https://img.shields.io/badge/diffusers-0.37.1-FFD21E.svg" alt="diffusers 0.37.1">
+  <a href="https://github.com/arnabsanyal/stork/releases"><img src="https://img.shields.io/badge/Release-code%20%E2%9C%93%20%7C%20assets%20%E2%9C%93%20%7C%20features%20%E2%9C%93%20%7C%20images%20%E2%9C%93-brightgreen.svg" alt="Release: code, assets, features, images"></a>
+  <a href="https://huggingface.co/collections/arnabsanyal/stork-6b0fd56d95ecbe42e6438307"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Data-STORK%20collection-FFD21E.svg" alt="Data on Hugging Face"></a>
   <img src="https://img.shields.io/badge/Preprint-under%20review-lightgrey.svg" alt="Preprint under review">
 </p>
 
@@ -21,7 +23,7 @@
 > **TL;DR** A quantized, pruned or distilled diffusion model is an *approximate denoiser* that still samples on the
 > schedule tuned for full precision. Re-tuning that schedule is a second-order effect: reusing the FP schedule costs a
 > factor $1+\mathrm{CV}^2(\sqrt{\tilde r})$ on the schedule-dependent part of the bound, and own-schedule experiments on
-> LLaDA-8B, PixArt-α and SDXL find the effect small or absent. The precision is a first-order choice: at an equal modelled B200 cost,
+> LLaDA-8B, PixArt-α and SDXL find no gain over a fixed hand-designed schedule. The precision is a first-order choice: at an equal modelled B200 cost,
 > more 8-bit steps beat fewer FP16 steps on all six text-to-image backbones and both weight widths, while 4-bit MXFP4
 > loses on PixArt-α and SDXL.
 
@@ -40,8 +42,8 @@ the exact strided evidence lower bound (ELBO) of a diffusion sampler is separabl
 change that a perturbation of the denoiser causes, and prove that, to leading order in the number of steps, reusing
 the FP schedule multiplies the schedule-dependent part of the bound by $1+\mathrm{CV}^2(\sqrt{\tilde r})$, where CV
 is the coefficient of variation and $\tilde r$ the slope-corrected ratio of the perturbed to the FP error along the
-noise axis. The same law holds for masked diffusion language models. The effect is therefore second order, and
-pre-registered experiments on LLaDA-8B, PixArt-α and SDXL find it small or absent: schedules tuned for the perturbed
+noise axis. The same law holds for masked diffusion language models. The effect on the bound is therefore second order, and
+in pre-registered experiments on LLaDA-8B, PixArt-α and SDXL, schedules tuned for the perturbed
 model, ELBO-optimal schedules, a trajectory-matching dynamic program (DP) and a joint DP over step positions and
 per-step precision give no gain that a fixed hand-designed schedule does not already provide. For the second
 question, we compare six text-to-image backbones at an equal modelled B200 cost. Spending the budget on more steps
@@ -81,12 +83,14 @@ marks a contrast whose interval contains zero.</sub></p>
 ## Cite this work
 
 ```bibtex
-@misc{sanyal2026stork,
-  title        = {{STORK}: {ST}eps Or Reduced-precision Kernels?},
-  author       = {Sanyal, Arnab and Chinchali, Sandeep P.},
-  year         = {2026},
-  howpublished = {Preprint under review},
-  url          = {https://arnabsanyal.com/preprint/stork.html}
+@misc{sanyal2026storkstepsreducedprecisionkernels,
+  title         = {{STORK}: {ST}eps Or Reduced-precision Kernels?},
+  author        = {Sanyal, Arnab and Chinchali, Sandeep P.},
+  year          = {2026},
+  eprint        = {2612.02199},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.02199}
 }
 ```
 
@@ -140,8 +144,27 @@ hf download stabilityai/stable-diffusion-2-1-base --local-dir models/sd2/sd-2-1-
 hf download Lykon/dreamshaper-8 --local-dir models/sd15/dreamshaper-8
 hf download SG161222/Realistic_Vision_V5.1_noVAE --local-dir models/sd15/realistic-vision-v5.1
 
-# Measurement tables and calibration artifacts (release asset)
-tar xzf stork-assets.tar.gz
+# Measurement tables and calibration artifacts (v1.0 release asset)
+curl -L https://github.com/arnabsanyal/stork/releases/download/v1.0/stork-assets.tar.gz | tar xz
+```
+
+### Data on Hugging Face
+
+The per-image features and the generated images are on Hugging Face, gathered in the
+[STORK collection](https://huggingface.co/collections/arnabsanyal/stork-6b0fd56d95ecbe42e6438307):
+
+| Repository | Contents | Size |
+|---|---|---|
+| [arnabsanyal/STORK-features](https://huggingface.co/datasets/arnabsanyal/STORK-features) | per-image Inception features, CLIP score, PickScore and LPIPS of every arm, and the COCO-2014 reference | 1.3 GB |
+| [arnabsanyal/STORK-images](https://huggingface.co/datasets/arnabsanyal/STORK-images) | the 125,500 generated images (512 px PNG) and their final latents, one tar per arm | 57 GB |
+
+```bash
+# features: every `report` stage below runs from these, without images
+hf download arnabsanyal/STORK-features --repo-type dataset --include "q1_feats/*" --local-dir data
+
+# images (41 GB; the latents follow with --include "latents/*", 15 GB), unpacked into data/gen/<arm>/
+hf download arnabsanyal/STORK-images --repo-type dataset --include "images/*" --local-dir hf_images
+mkdir -p data/gen && for t in hf_images/images/*.tar; do tar xf "$t" -C data/gen; done
 ```
 
 ## Reproducing the paper
@@ -154,14 +177,14 @@ tar xzf stork-assets.tar.gz
 | Numerical checks of the theorems (Appendix A.2) | `python verify.py` | printed |
 | Table 3, PixArt-α and SDXL rows | `python scripts/t17_table.py` | `results/t17_table.json` |
 | Table 3, LLaDA-8B row | `python scripts/mdlm_cv2.py --table-dir tables/mdlm_quick --smooth-deg 5` | `results/mdlm_cv2_*.json` |
-| Cost model (Table 8) | `python scripts/cost_table.py` | `paper/tables/cost_math.tex` |
+| Cost model (Table 6) | `python scripts/cost_table.py` | `paper/tables/cost_math.tex` |
 | Sampling-free predictors (Appendix A.10) | `python scripts/predict_bvs.py` | `results/predict_bvs.json` |
 | Measured latency | `python scripts/stork_latency_table.py` | `paper/tables/latency.tex` |
 | Concept figures | `python scripts/stork_concept_figs.py` | `paper/figs/concept/` |
 | Result figures and tables (Sections 6 and 7) | `python scripts/stork_figs.py` | `paper/figs/`, `paper/tables/` |
 
 `stork_figs.py` and `stork_concept_figs.py` also read per-image features and sample images from `data/` for some
-panels (see TODO).
+panels (see "Data on Hugging Face").
 
 **Schedules.** The schedules used in the paper are in `allocations/`; these commands regenerate them.
 
@@ -192,11 +215,13 @@ python scripts/generate.py --backbone pixart_alpha --wbits 8 \
     --alloc allocations/pixart_alpha_chameleon_w8_ddim_elbo_dp_mfp_chameleon_a8_sig2_K10.json --pool eval --N 500
 ```
 
-**Scoring.** Each evaluation script first extracts features (`feats`) and then writes its report (`report`):
+**Scoring.** Each evaluation script first extracts features (`feats`) and then writes its report (`report`). With the
+features from Hugging Face in `data/q1_feats`, only the `report` stages are needed:
 
 ```bash
 python scripts/q1_eval.py ref                                   # COCO-2014 reference features, once
 python scripts/chi_eval.py feats-all --family elbo && python scripts/chi_eval.py report --family elbo   # ELBO-DP
+python scripts/chi_eval.py feats-all --family sdxl_elbo --jobs configs/sdxl_own_jobs.txt && python scripts/chi_eval.py report --family sdxl_elbo   # SDXL own schedules
 python scripts/chi_eval.py feats-all --family oss && python scripts/chi_eval.py report --family oss     # trajectory DP
 python scripts/confirm_eval.py feats && python scripts/confirm_eval.py report                          # confirmation
 python scripts/joint_eval.py feats && python scripts/joint_eval.py report                              # joint DP
@@ -218,15 +243,16 @@ The latency benchmark runs on the GPU it measures: `python scripts/bench_latency
 | `tables/` | forward tables (`*_forward.npz`), model statistics for the cost model (`*_modelstat.json`), masked-diffusion tables (`mdlm_quick/`) |
 | `allocations/` | every schedule used in the paper (timesteps and per-step option) |
 | `results/` | per-case result files behind the paper's tables and figures |
+| `docs/` | pre-registration and post-hoc plan of the SDXL own-schedule test (Appendix A.6) |
 | `tests/` | unit tests of the identities, DPs, formats and measurement code (`pytest tests`) |
 | `paper/` | where the figure and table scripts write |
 | `verify.py` | numerical checks of the theorems |
 
 ## TODO
 
-- [ ] arXiv identifier (badge and BibTeX)
-- [ ] attach `stork-assets.tar.gz` (measurement tables, calibration artifacts) to the v1.0 release
-- [ ] per-image features and generated images on Hugging Face
+- [x] arXiv identifier (badge and BibTeX)
+- [x] attach `stork-assets.tar.gz` (measurement tables, calibration artifacts) to the [v1.0 release](https://github.com/arnabsanyal/stork/releases/tag/v1.0)
+- [x] per-image features and generated images on Hugging Face ([STORK collection](https://huggingface.co/collections/arnabsanyal/stork-6b0fd56d95ecbe42e6438307))
 
 ## License
 

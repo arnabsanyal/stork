@@ -30,7 +30,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import q1_eval as Q  # noqa: E402
 
 # --family elbo: ELBO-DP schedules (sigmoid bias b in the name); --family oss: trajectory-matching DP (oss_dp.py)
-FAMILY = {"elbo": ("pixart_alpha_chameleon_w8_ddim_elbo_dp", (0, 2)), "oss": ("pixart_alpha_chameleon_w8_ddim_oss", (None,))}
+FAMILY = {"elbo": ("pixart_alpha_chameleon_w8_ddim_elbo_dp", (0, 2)), "oss": ("pixart_alpha_chameleon_w8_ddim_oss", (None,)),
+          "sdxl_elbo": ("sdxl_chameleon_w8_ddim_elbo_dp", (2,))}   # SDXL own-schedule test (docs/prereg_sdxl_own_schedule.md)
 P, BIASES = FAMILY["elbo"]
 OPTS = ["chameleon_a8", "mxfp6", "mxfp4"]   # cells with missing arms are skipped
 
@@ -39,7 +40,9 @@ def cell(K, b, O):
     sb = "" if b is None else f"_sig{b}"
     return dict(Qf=f"{P}_mfp_{O}{sb}_K{K}", Qq=f"{P}_m{O}_{O}{sb}_K{K}",
                 Ff=f"fpsame_{P}_mfp_chameleon_a8{sb}_K{K}", Fq=f"fpsame_{P}_m{O}_{O}{sb}_K{K}",
-                Uq=f"pixart_alpha_w8_ddim_grid_{O}_K{K}", Uf=f"pixart_alpha_w8_ddim_grid_fp_K{K}")
+                Uq=f"{P.split('_chameleon')[0]}_w8_ddim_grid_{O}_K{K}", Uf=f"{P.split('_chameleon')[0]}_w8_ddim_grid_fp_K{K}",
+                # post hoc (docs/posthoc_sdxl_own_schedule.md): hand-designed linear-t on the same prompts
+                Lq=f"{P.split('_chameleon')[0]}_w8_ddim_lin_{O}_K{K}", Lf=f"fpsame_{P.split('_chameleon')[0]}_w8_ddim_lin_chameleon_a8_K{K}")
 
 
 def feats(arm, pair=None):
@@ -69,7 +72,7 @@ def feats(arm, pair=None):
 def stage_feats_all(args):
     arms = {}
     for line in open(os.path.join(ROOT, args.jobs)):
-        kind, alloc, _ = line.split()
+        kind, alloc = line.split()[:2]   # job lines may carry backbone and weight-bits fields
         name = os.path.splitext(os.path.basename(alloc))[0]
         if kind == "fp":
             arms["fpsame_" + name] = None
@@ -121,6 +124,11 @@ def stage_report(args):
                        "interaction": [("Qq", 1), ("Fq", -1), ("Qf", -1), ("Ff", 1)]}
                 if "Uq" in use:
                     con["vs_uniform"] = [("Qq", 1), ("Uq", -1)]
+                if "Lq" in use:  # post hoc: own ELBO schedule (and FP-chosen) against linear-t, quantized model
+                    con["vs_linear"] = [("Qq", 1), ("Lq", -1)]
+                    con["fpchosen_vs_linear"] = [("Qf", 1), ("Lq", -1)]
+                if "Lf" in use:
+                    con["fp_vs_linear"] = [("Ff", 1), ("Lf", -1)]
                 if "Uq" in use and "Uf" in use:  # quantization gap on the DP (FP-chosen) schedule minus gap on uniform
                     con["gap_dp_minus_uniform"] = [("Qf", 1), ("Ff", -1), ("Uq", -1), ("Uf", 1)]
                     con["gap_uniform"] = [("Uq", 1), ("Uf", -1)]
