@@ -155,14 +155,14 @@ The per-image features and the generated images are on Hugging Face, gathered in
 
 | Repository | Contents | Size |
 |---|---|---|
-| [arnabsanyal/STORK-features](https://huggingface.co/datasets/arnabsanyal/STORK-features) | per-image Inception features, CLIP score, PickScore and LPIPS of every arm, and the COCO-2014 reference | 1.3 GB |
-| [arnabsanyal/STORK-images](https://huggingface.co/datasets/arnabsanyal/STORK-images) | the 125,500 generated images (512 px PNG) and their final latents, one tar per arm | 57 GB |
+| [arnabsanyal/STORK-features](https://huggingface.co/datasets/arnabsanyal/STORK-features) | per-image Inception features, CLIP score, PickScore and LPIPS of every arm, and the COCO-2014 reference | 1.6 GB |
+| [arnabsanyal/STORK-images](https://huggingface.co/datasets/arnabsanyal/STORK-images) | the 156,500 generated images (512 px PNG) and their final latents, one tar per arm | 70 GB |
 
 ```bash
 # features: every `report` stage below runs from these, without images
 hf download arnabsanyal/STORK-features --repo-type dataset --include "q1_feats/*" --local-dir data
 
-# images (41 GB; the latents follow with --include "latents/*", 15 GB), unpacked into data/gen/<arm>/
+# images (51 GB; the latents follow with --include "latents/*", 19 GB), unpacked into data/gen/<arm>/
 hf download arnabsanyal/STORK-images --repo-type dataset --include "images/*" --local-dir hf_images
 mkdir -p data/gen && for t in hf_images/images/*.tar; do tar xf "$t" -C data/gen; done
 ```
